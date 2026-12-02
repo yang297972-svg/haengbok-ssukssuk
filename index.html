@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff7ef">
+  <meta name="description" content="우리 가족의 작은 순간을 차곡차곡 기록하는 행복쑥쑥">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon.svg">
+  <title>행복쑥쑥</title>
+  <style>
+    :root{--ink:#594b48;--muted:#95827d;--pink:#f4b8b2;--rose:#e88f91;--cream:#fff7ef;--mint:#dcefe4;--lav:#e9e2f6;--line:#f0e5df;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff8f1,#fff 55%);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
+    button,input,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:760px;margin:auto;min-height:100dvh;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 12px}.brand{font-weight:900;font-size:25px;letter-spacing:-1.3px}.brand span{color:#e58f8d}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+    .pill{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:99px;color:var(--muted);font-size:12px}
+    .hero{background:linear-gradient(135deg,#ffe6df,#fff0d9 60%,#e9f3e9);border-radius:26px;padding:22px 20px;margin:10px 0 18px;position:relative;overflow:hidden}
+    .hero:after{content:"✦  ·  ✧";position:absolute;right:18px;top:16px;color:#d99b91;font-size:24px;opacity:.7}
+    .hero h1{font-size:23px;line-height:1.35;margin:0 0 8px;letter-spacing:-1px}.hero p{margin:0;color:#8b706b;font-size:13px}.hero .date{margin-top:18px;font-size:11px;color:#9c7e77}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.tile{border-radius:20px;padding:16px;text-align:left;min-height:112px;color:var(--ink);box-shadow:0 4px 16px #8a65500c}.tile .emoji{font-size:25px}.tile strong{display:block;margin-top:8px;font-size:15px}.tile small{color:var(--muted);font-size:11px}
+    .pink{background:#fff0ee}.mint{background:#edf7f0}.lav{background:#f2effa}.yellow{background:#fff5dc}
+    .section{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section h2{font-size:17px;margin:0}.section button{background:none;color:#c8797a;font-size:12px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:15px;margin-bottom:10px;box-shadow:0 5px 18px #876b5708}
+    .empty{text-align:center;padding:26px 12px;color:var(--muted);font-size:13px}.empty b{display:block;font-size:26px;margin-bottom:7px}
+    .bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+    .nav{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav button{background:transparent;color:#9b8984;padding:5px 2px;font-size:11px}.nav button span{display:block;font-size:20px;margin-bottom:3px}.nav button.active{color:#d77f83;font-weight:800}
+    .view{display:none}.view.active{display:block}.btn{background:#e99396;color:white;border-radius:14px;padding:12px 16px;font-weight:750}.btn.secondary{background:#fff0ee;color:#bd7375}.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn.full{width:100%}
+    .field{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);outline:none;margin:6px 0 12px}.field:focus{border-color:#e9a5a3}textarea.field{min-height:120px;resize:vertical}
+    label{font-size:12px;color:var(--muted);font-weight:700}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.photo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#fff2ed}.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.photo-card{min-width:0}.photo-card p{font-size:12px;margin:6px 2px;color:var(--muted);overflow-wrap:anywhere}
+    .note-title{font-weight:800;font-size:15px}.note-body{white-space:pre-wrap;font-size:13px;line-height:1.6;margin:8px 0}.meta{font-size:11px;color:#aa9690}.actions{display:flex;gap:7px;justify-content:flex-end}.actions button{background:#fff4f1;color:#b87978;border-radius:9px;padding:7px 10px;font-size:11px}
+    .auth{max-width:430px;margin:40px auto}.auth h1{font-size:25px}.hint{font-size:12px;color:var(--muted);line-height:1.6}.hidden{display:none!important}.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#594b48;color:white;padding:11px 16px;border-radius:99px;font-size:12px;z-index:20;max-width:90%;text-align:center}
+    .invite{background:#f0f7ef;border-radius:16px;padding:14px;margin:12px 0}.invite strong{font-size:22px;letter-spacing:3px;color:#64856f}.topline{display:flex;justify-content:space-between;align-items:center}
+    
+/* 채팅 화면 전체 */
+#chatView.active {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 190px);
+  min-height: 260px;
+  overflow: hidden;
+}
+
+/* 메시지 목록만 스크롤 */
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 9px;
+  padding: 4px 0 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+/* 메시지 입력창 */
+.chat-compose {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 4;
+  background: #fffaf6;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 9px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+
+.chat-compose textarea {
+  margin: 0;
+  min-height: 44px;
+  max-height: 120px;
+  resize: vertical;
+}
+
+.chat-compose button {
+  flex: 0 0 auto;
+  min-width: 66px;
+}
+.chat-row{display:flex;flex-direction:column;max-width:84%;gap:4px}.chat-row.mine{align-self:flex-end;align-items:flex-end}.chat-row.theirs{align-self:flex-start;align-items:flex-start}.chat-bubble{padding:11px 13px;border-radius:17px;background:#f2effa;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5}.chat-row.mine .chat-bubble{background:#fff0ee}.chat-meta{font-size:10px;color:#aa9690;padding:0 4px}.
+    @media(max-width:380px){.nav button{font-size:10px}.nav button span{font-size:18px}.chat-row{max-width:91%}}
+    @media(min-width:600px){.photos{grid-template-columns:repeat(3,1fr)}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <section id="auth" class="auth">
+    <div class="brand">행복<span>쑥쑥</span> 🌱</div>
+    <p class="sub">우리 가족의 오늘을 차곡차곡</p>
+    <div class="card" style="margin-top:24px">
+      <h2 id="authHeading">우리 가족 공간 시작하기</h2>
+      <p class="hint">두 사람 모두 계정을 만든 뒤, 한 사람이 가족 공간을 만들고 초대코드를 공유하면 돼요.</p>
+      <label>이메일</label><input id="email" class="field" type="email" autocomplete="email" placeholder="you@example.com">
+      <label>비밀번호</label><input id="password" class="field" type="password" autocomplete="current-password" placeholder="6자 이상">
+      <button id="signIn" class="btn full">로그인</button>
+      <button id="signUp" class="btn secondary full" style="margin-top:8px">새 계정 만들기</button>
+      <p class="hint" style="margin-top:12px">※ Supabase 프로젝트 설정이 완료되어야 계정 생성과 가족 공유가 작동합니다.</p>
+    </div>
+  </section>
+
+  <main id="main" class="hidden">
+    <header><div><div class="brand">행복<span>쑥쑥</span> 🌱</div><div class="sub">우리 가족의 작은 기록</div></div><button id="logout" class="pill">로그아웃</button></header>
+    <section id="familySetup" class="card hidden">
+      <h2>우리 가족 공간 만들기</h2><p class="hint">처음 사용하는 분은 공간을 만들고, 배우자는 초대코드로 참여하세요.</p>
+      <button id="createFamily" class="btn full">가족 공간 만들기</button>
+      <div style="text-align:center;color:#b6a39d;font-size:12px;margin:12px">또는</div>
+      <label>초대코드 입력</label><input id="joinCode" class="field" placeholder="초대코드 8자리" maxlength="8" style="text-transform:uppercase">
+      <button id="joinFamily" class="btn secondary full">초대코드로 참여하기</button>
+    </section>
+    <section id="homeView" class="view active">
+      <div class="hero"><h1>작은 순간이 모여<br>우리의 행복이 돼요 ♡</h1><p>오늘도 우리 가족의 이야기를 남겨보세요.</p><div class="date" id="today"></div></div>
+      <div class="grid">
+        <button class="tile pink" data-go="photos"><span class="emoji">📷</span><strong>가족 사진첩</strong><small>함께한 순간을 저장해요</small></button>
+        <button class="tile mint" data-go="notes"><span class="emoji">💌</span><strong>함께 쓰는 메모</strong><small>서로의 이야기를 나눠요</small></button>
+        <button class="tile lav" data-go="timeline"><span class="emoji">🌷</span><strong>추억 타임라인</strong><small>시간순으로 모아보기</small></button>
+        <button class="tile yellow" data-go="chat"><span class="emoji">💬</span><strong>실시간 대화</strong><small>우리끼리 메시지 나누기</small></button>
+        <button class="tile mint" data-go="family"><span class="emoji">🏡</span><strong>우리 가족</strong><small>초대코드와 멤버</small></button>
+      </div>
+      <div class="section"><h2>최근 기록</h2><button data-go="timeline">모두 보기 →</button></div>
+      <div id="recentList"></div>
+    </section>
+    <section id="photosView" class="view">
+      <div class="section"><h2>📷 가족 사진첩</h2></div>
+      <div class="card"><label>사진 선택</label><input id="photoFile" class="field" type="file" accept="image/*" multiple><label>사진 설명</label><input id="photoCaption" class="field" placeholder="예: 우리 가족의 첫 크리스마스"><button id="uploadPhotos" class="btn full">사진 저장하기</button><p class="hint">사진은 가족 공간에 비공개로 저장됩니다.</p></div>
+      <div id="photoGrid" class="photos"></div>
+    </section>
+    <section id="notesView" class="view">
+      <div class="section"><h2>💌 함께 쓰는 메모</h2></div>
+      <div class="card"><label>제목</label><input id="noteTitle" class="field" placeholder="오늘의 작은 행복"><label>내용</label><textarea id="noteBody" class="field" placeholder="오늘 있었던 일, 서로에게 전하고 싶은 말..."></textarea><button id="saveNote" class="btn full">메모 공유하기</button></div>
+      <div id="noteList"></div>
+    </section>
+    <section id="timelineView" class="view">
+      <div class="section"><h2>🌷 우리의 타임라인</h2></div><div id="timelineList"></div>
+    </section>
+    <section id="chatView" class="view">
+      <div class="section"><h2>💬 우리 가족 대화</h2></div>
+      <div class="hint" style="margin:0 2px 12px">가족 공간에 참여한 사람끼리 실시간으로 메시지를 주고받아요.</div>
+      <div id="chatList" class="chat-list"><div class="empty">첫 메시지를 남겨보세요.</div></div>
+      <div class="chat-compose"><textarea id="chatInput" class="field" rows="1" maxlength="2000" placeholder="메시지를 입력하세요..."></textarea><button id="sendMessage" class="btn">전송</button></div>
+    </section>
+    <section id="familyView" class="view">
+      <div class="section"><h2>🏡 우리 가족 공간</h2></div>
+      <div class="card"><div class="hint">가족 초대코드</div><div class="invite"><div class="topline"><strong id="inviteCode">--------</strong><button id="copyCode" class="btn secondary">복사</button></div><p class="hint">배우자에게 이 코드를 보내면 같은 가족 공간에 참여할 수 있어요.</p></div><div id="memberList" class="hint"></div></div>
+    </section>
+  </main>
+</div>
+<nav id="bottomNav" class="bottom hidden"><div class="nav">
+  <button class="active" data-go="home"><span>🏠</span>홈</button><button data-go="photos"><span>📷</span>사진</button><button data-go="notes"><span>💌</span>메모</button><button data-go="chat"><span>💬</span>대화</button><button data-go="timeline"><span>🌷</span>기록</button>
+</div></nav>
+<div id="toast" class="toast hidden"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./app.js"></script>
+</body></html>
