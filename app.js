@@ -278,7 +278,6 @@ function subscribe() {
       event: "*",
       schema: "public",
       table: "memories",
-      filter: "family_id=eq." + familyId
     }, () => {
       console.log("메모 이벤트 수신");
       refreshAll();
